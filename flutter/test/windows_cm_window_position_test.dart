@@ -50,11 +50,11 @@ Future<void> expectSidePanelToggle(
 
   for (var i = 0; i < 2; i++) {
     setBoundsCalls = 0;
-    await setWindowsCmWindowBounds(const Size(700, 490));
+    await setWindowsCmWindowBounds(const Size(700, 684));
     expect(setBoundsCalls, 1);
     expect(bounds, open);
     setBoundsCalls = 0;
-    await setWindowsCmWindowBounds(const Size(300, 490));
+    await setWindowsCmWindowBounds(const Size(394, 684));
     expect(setBoundsCalls, 1);
     expect(bounds, closed);
   }
@@ -69,8 +69,8 @@ void main() {
       scale: 1.0,
       monitor: [0.0, 0.0, 1920.0, 1080.0],
       workArea: [0.0, 0.0, 1920.0, 1040.0],
-      closed: const Rect.fromLTWH(1620, 0, 300, 490),
-      open: const Rect.fromLTWH(1220, 0, 700, 490),
+      closed: const Rect.fromLTWH(1526, 0, 394, 684),
+      open: const Rect.fromLTWH(1220, 0, 700, 684),
     );
   });
 
@@ -80,8 +80,8 @@ void main() {
       scale: 1.5,
       monitor: [1920.0, 0.0, 1920.0, 1080.0],
       workArea: [1920.0, 0.0, 1920.0, 1008.0],
-      closed: const Rect.fromLTWH(3390, 0, 450, 735),
-      open: const Rect.fromLTWH(2790, 0, 1050, 735),
+      closed: const Rect.fromLTWH(3249, 0, 591, 1026),
+      open: const Rect.fromLTWH(2790, 0, 1050, 1026),
     );
   });
 }

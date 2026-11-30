@@ -4,7 +4,6 @@ import 'package:flutter_hbb/mobile/pages/server_page.dart';
 import 'package:flutter_hbb/mobile/pages/settings_page.dart';
 import 'package:flutter_hbb/web/settings_page.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../common.dart';
 import '../../common/widgets/chat_page.dart';
@@ -295,9 +294,6 @@ class AppMoreMenu extends StatelessWidget {
           case 'settings':
             onSettings?.call();
             break;
-          case 'help':
-            launchUrl(Uri.parse('https://rustdesk.com/docs/'));
-            break;
           case 'about':
             showAbout(gFFI.dialogManager);
             break;
@@ -309,10 +305,6 @@ class AppMoreMenu extends StatelessWidget {
             value: 'settings',
             child: Text(translate('Settings')),
           ),
-        PopupMenuItem(
-          value: 'help',
-          child: Text(translate('Documentation')),
-        ),
         PopupMenuItem(
           value: 'about',
           child: Text(translate('About')),

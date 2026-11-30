@@ -6,7 +6,6 @@ import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
 import 'package:flutter_hbb/desktop/widgets/tabbar_widget.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/peer_tab_model.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:window_manager/window_manager.dart';
 
 class DesktopMenuBar extends StatelessWidget {
@@ -72,13 +71,6 @@ class DesktopMenuBar extends StatelessWidget {
         _MenuGroup(
           label: 'Help',
           items: [
-            _MenuAction(
-              label: 'Documentation',
-              icon: Icons.menu_book_outlined,
-              onPressed: () => launchUrl(
-                Uri.parse('https://rustdesk.com/docs/'),
-              ),
-            ),
             _MenuAction(
               label: 'About',
               icon: Icons.info_outline_rounded,
