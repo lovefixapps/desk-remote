@@ -23,7 +23,6 @@ import 'package:flutter_hbb/models/state_model.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../common/widgets/dialog.dart';
 import '../../common/widgets/login.dart';
@@ -2728,10 +2727,6 @@ class _AboutState extends State<_About> {
       final fingerprint = data['fingerprint'].toString();
       final myId = data['myId'].toString();
       final theme = Theme.of(context);
-      final linkStyle = TextStyle(
-        decoration: TextDecoration.underline,
-        color: theme.colorScheme.primary,
-      );
       final scrollController = ScrollController();
 
       Widget detailRow(IconData icon, String label, String value) {
@@ -2897,32 +2892,6 @@ class _AboutState extends State<_About> {
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 18,
-                  runSpacing: 8,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        launchUrlString('https://rustdesk.com/privacy.html');
-                      },
-                      child: Text(
-                        translate('Privacy Statement'),
-                        style: linkStyle,
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        launchUrlString(
-                            'https://github.com/lovefixapps/desk-remote');
-                      },
-                      child: Text(
-                        translate('Website'),
-                        style: linkStyle,
-                      ),
-                    ),
-                  ],
                 ),
               ],
             ),

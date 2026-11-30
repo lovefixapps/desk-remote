@@ -156,12 +156,14 @@ class TTextMenu {
   final Widget child;
   final VoidCallback? onPressed;
   Widget? trailingIcon;
+  final IconData? leadingIcon;
   bool divider;
   final String? actionId;
   TTextMenu(
       {required this.child,
       required this.onPressed,
       this.trailingIcon,
+      this.leadingIcon,
       this.divider = false,
       this.actionId});
 
@@ -472,7 +474,8 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
       TTextMenu(
           child: Text(translate('Request Elevation')),
           onPressed: () =>
-              showRequestElevationDialog(sessionId, ffi.dialogManager)),
+              showRequestElevationDialog(sessionId, ffi.dialogManager),
+          leadingIcon: Icons.security),
     );
   }
   // osPassword
@@ -482,6 +485,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
         child: Row(children: [
           Text(translate('OS Password')),
         ]),
+        leadingIcon: Icons.vpn_key,
         trailingIcon: Transform.scale(
           scale: (isDesktop || isWebDesktop) ? 0.8 : 1,
           child: IconButton(
@@ -504,6 +508,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
       perms['keyboard'] != false) {
     v.add(TTextMenu(
         child: Text(translate('Send clipboard keystrokes')),
+        leadingIcon: Icons.content_paste,
         onPressed: () async {
           Future<void> sendClipboardKeystrokes() async {
             ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
@@ -540,6 +545,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
               sessionId.toString()))) {
     v.add(TTextMenu(
         child: Text(translate('wayland-keyboard-input-reset-choice-tip')),
+        leadingIcon: Icons.keyboard,
         onPressed: () async {
           var persistedCleared = false;
           try {
@@ -566,6 +572,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
   if (isDefaultConn && isMobile) {
     v.add(TTextMenu(
         child: Text(translate('Reset canvas')),
+        leadingIcon: Icons.center_focus_strong,
         onPressed: () => ffi.cursorModel.reset(),
         actionId: kShortcutActionResetCanvas));
   }
@@ -593,21 +600,25 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
     v.add(
       TTextMenu(
           child: Text(translate('Transfer file')),
+          leadingIcon: Icons.folder_open,
           onPressed: () => connectWithToken(isFileTransfer: true)),
     );
     v.add(
       TTextMenu(
           child: Text(translate('View camera')),
+          leadingIcon: Icons.videocam,
           onPressed: () => connectWithToken(isViewCamera: true)),
     );
     v.add(
       TTextMenu(
           child: Text('${translate('Terminal')} (beta)'),
+          leadingIcon: Icons.code,
           onPressed: () => connectWithToken(isTerminal: true)),
     );
     v.add(
       TTextMenu(
           child: Text(translate('TCP tunneling')),
+          leadingIcon: Icons.swap_horiz,
           onPressed: () => connectWithToken(isTcpTunneling: true)),
     );
   }
@@ -616,6 +627,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
     v.add(
       TTextMenu(
           child: Text(translate('Note')),
+          leadingIcon: Icons.note,
           onPressed: () async {
             bool isLogin =
                 bind.mainGetLocalOption(key: 'access_token').isNotEmpty;
@@ -647,6 +659,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
       TTextMenu(
           child: Text('${translate("Insert Ctrl + Alt + Del")}'),
           onPressed: () => bind.sessionCtrlAltDel(sessionId: sessionId),
+          leadingIcon: Icons.keyboard,
           actionId: kShortcutActionSendCtrlAltDel),
     );
   }
@@ -661,6 +674,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
           child: Text(translate('Restart remote device')),
           onPressed: () =>
               showRestartRemoteDevice(pi, id, sessionId, ffi.dialogManager),
+          leadingIcon: Icons.restart_alt,
           actionId: kShortcutActionRestartRemote),
     );
   }
@@ -670,6 +684,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
       TTextMenu(
           child: Text(translate('Insert Lock')),
           onPressed: () => bind.sessionLockScreen(sessionId: sessionId),
+          leadingIcon: Icons.lock_outline,
           actionId: kShortcutActionInsertLock),
     );
   }
@@ -682,6 +697,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
     v.add(TTextMenu(
         child: Obx(() => Text(translate(
             '${BlockInputState.find(id).value ? 'Unb' : 'B'}lock user input'))),
+        leadingIcon: Icons.block,
         onPressed: () {
           RxBool blockInput = BlockInputState.find(id);
           bind.sessionToggleOption(
@@ -702,6 +718,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
         child: Text(translate('Switch Sides')),
         onPressed: () =>
             showConfirmSwitchSidesDialog(sessionId, id, ffi.dialogManager),
+        leadingIcon: Icons.swap_horiz,
         actionId: kShortcutActionSwitchSides));
   }
   // refresh
@@ -709,6 +726,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
     v.add(TTextMenu(
       child: Text(translate('Refresh')),
       onPressed: () => sessionRefreshVideo(sessionId, pi),
+      leadingIcon: Icons.refresh,
       actionId: kShortcutActionRefresh,
     ));
   }
@@ -732,6 +750,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
             )
           ],
         ),
+        leadingIcon: Icons.videocam,
         onPressed: () => ffi.recordingModel.toggle(),
         actionId: kShortcutActionToggleRecording));
   }
@@ -747,6 +766,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
         child: Text(ffi.ffiModel.timerScreenshot != null
             ? '${translate('Taking screenshot')} ...'
             : translate('Take screenshot')),
+        leadingIcon: Icons.photo_camera,
         onPressed: ffi.ffiModel.timerScreenshot != null
             ? null
             : () {
@@ -783,6 +803,7 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
   if (!(isDesktop || isWebDesktop)) {
     v.add(TTextMenu(
       child: Text(translate('Copy Fingerprint')),
+      leadingIcon: Icons.fingerprint,
       onPressed: () => onCopyFingerprint(FingerprintState.find(id).value),
     ));
   }

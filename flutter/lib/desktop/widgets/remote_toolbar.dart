@@ -344,11 +344,10 @@ class _ToolbarTheme {
 
   static double dividerSpaceToAction = isWindows ? 8 : 14;
 
-  static double menuBorderRadius = isWindows ? 5.0 : 7.0;
-  static EdgeInsets menuPadding = isWindows
-      ? EdgeInsets.fromLTRB(4, 12, 4, 12)
-      : EdgeInsets.fromLTRB(6, 14, 6, 14);
-  static const double menuButtonBorderRadius = 3.0;
+  static const double menuBorderRadius = 12.0;
+  static const EdgeInsets menuPadding =
+      EdgeInsets.symmetric(horizontal: 6, vertical: 8);
+  static const double menuButtonBorderRadius = 8.0;
 
   static Color borderColor(BuildContext context) =>
       MyTheme.color(context).border3 ?? MyTheme.border;
@@ -356,16 +355,24 @@ class _ToolbarTheme {
   static Color? dividerColor(BuildContext context) =>
       MyTheme.color(context).divider;
 
-  static MenuStyle defaultMenuStyle(BuildContext context) => MenuStyle(
-        side: MaterialStateProperty.all(BorderSide(
-          width: 1,
-          color: borderColor(context),
-        )),
-        shape: MaterialStatePropertyAll(RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(_ToolbarTheme.menuBorderRadius))),
-        padding: MaterialStateProperty.all(_ToolbarTheme.menuPadding),
-      );
+  static MenuStyle defaultMenuStyle(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return MenuStyle(
+      backgroundColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHigh),
+      surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+      shadowColor: WidgetStatePropertyAll(Colors.black.withOpacity(0.24)),
+      elevation: const WidgetStatePropertyAll(12),
+      minimumSize: const WidgetStatePropertyAll(Size(220, 0)),
+      side: WidgetStatePropertyAll(BorderSide(
+        width: 1,
+        color: borderColor(context).withOpacity(0.7),
+      )),
+      shape: WidgetStatePropertyAll(RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(_ToolbarTheme.menuBorderRadius))),
+      padding: WidgetStatePropertyAll(_ToolbarTheme.menuPadding),
+    );
+  }
+
   static final defaultMenuButtonStyle = ButtonStyle(
     backgroundColor: MaterialStatePropertyAll(Colors.transparent),
     padding: MaterialStatePropertyAll(EdgeInsets.zero),
@@ -852,7 +859,7 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
     }
     if (!isWeb) toolbarItems.add(_RecordMenu());
     toolbarItems.add(_CloseMenu(id: widget.id, ffi: widget.ffi));
-    final toolbarBorderRadius = BorderRadius.all(Radius.circular(4.0));
+    final toolbarBorderRadius = BorderRadius.all(Radius.circular(12.0));
     // innerAxis: how the toolbar icons themselves flow.
     // outerAxis: how the toolbar block and the handle stack against each other
     // (perpendicular to the dock edge, so the handle hangs off the interior face).
@@ -904,14 +911,26 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
   }
 
   ThemeData themeData() {
+    final colorScheme = Theme.of(context).colorScheme;
     return Theme.of(context).copyWith(
       menuButtonTheme: MenuButtonThemeData(
         style: ButtonStyle(
-          minimumSize: MaterialStatePropertyAll(Size(64, 32)),
-          textStyle: MaterialStatePropertyAll(
-            TextStyle(fontWeight: FontWeight.normal),
+          minimumSize: const WidgetStatePropertyAll(Size(64, 36)),
+          padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: 12)),
+          textStyle: WidgetStatePropertyAll(
+            TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
           ),
-          shape: MaterialStatePropertyAll(RoundedRectangleBorder(
+          backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
+            if (states.contains(WidgetState.hovered) ||
+                states.contains(WidgetState.focused) ||
+                states.contains(WidgetState.pressed)) {
+              return colorScheme.primary.withOpacity(0.12);
+            }
+            return Colors.transparent;
+          }),
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder(
               borderRadius:
                   BorderRadius.circular(_ToolbarTheme.menuButtonBorderRadius))),
         ),
@@ -922,9 +941,11 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
       ),
       menuBarTheme: MenuBarThemeData(
           style: MenuStyle(
-        padding: MaterialStatePropertyAll(EdgeInsets.zero),
-        elevation: MaterialStatePropertyAll(0),
-        shape: MaterialStatePropertyAll(BeveledRectangleBorder()),
+        padding: WidgetStatePropertyAll(EdgeInsets.zero),
+        elevation: WidgetStatePropertyAll(0),
+        surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+        shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
       ).copyWith(
               backgroundColor:
                   Theme.of(context).menuBarTheme.style?.backgroundColor)),
@@ -1322,28 +1343,54 @@ class _ControlMenu extends StatelessWidget {
                 final hint = e.actionId == null
                     ? null
                     : ShortcutDisplay.formatFor(e.actionId!);
-                final child = hint == null
-                    ? e.child
+                final child = e.leadingIcon == null
+                    ? hint == null
+                        ? e.child
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(child: e.child),
+                              Flexible(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 16),
+                                  child: Text(
+                                    hint,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                          color: Theme.of(context).hintColor,
+                                        ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          _toolbarMenuIcon(context, e.leadingIcon!),
+                          const SizedBox(width: 8),
                           Flexible(child: e.child),
-                          Flexible(
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 16),
-                              child: Text(
-                                hint,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                      color: Theme.of(context).hintColor,
-                                    ),
+                          if (hint != null)
+                            Flexible(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 16),
+                                child: Text(
+                                  hint,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        color: Theme.of(context).hintColor,
+                                      ),
+                                ),
                               ),
                             ),
-                          ),
                         ],
                       );
                 return MenuButton(
@@ -1354,6 +1401,28 @@ class _ControlMenu extends StatelessWidget {
               }
             }).toList());
   }
+}
+
+Widget _toolbarMenuIcon(BuildContext context, IconData icon) {
+  return SizedBox(
+    width: 20,
+    child: Icon(
+      icon,
+      size: 18,
+      color: Theme.of(context).colorScheme.primary,
+    ),
+  );
+}
+
+Widget _toolbarMenuLabel(BuildContext context, IconData icon, Widget label) {
+  return Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      _toolbarMenuIcon(context, icon),
+      const SizedBox(width: 8),
+      Flexible(child: label),
+    ],
+  );
 }
 
 class ScreenAdjustor {
@@ -1774,7 +1843,8 @@ class _DisplayMenuState extends State<_DisplayMenu> {
           _SubmenuButton(
             ffi: widget.ffi,
             menuChildren: getVirtualDisplayMenuChildren(ffi, id, null),
-            child: Text(translate("Virtual display")),
+            child: _toolbarMenuLabel(context, Icons.desktop_windows,
+                Text(translate("Virtual display"))),
           ),
         if (ffi.connType == ConnType.defaultConn) cursorToggles(),
         Divider(),
@@ -1798,7 +1868,8 @@ class _DisplayMenuState extends State<_DisplayMenu> {
             Divider(),
             _SubmenuButton(
                 ffi: widget.ffi,
-                child: Text(translate('Privacy mode')),
+                child: _toolbarMenuLabel(context, Icons.privacy_tip,
+                    Text(translate('Privacy mode'))),
                 menuChildren: privacyModeList
                     .map((e) => CkbMenuButton(
                         value: e.value,
@@ -1833,8 +1904,13 @@ class _DisplayMenuState extends State<_DisplayMenu> {
           return Column(children: [
             ...v.map((e) {
               final isCustom = e.value == kRemoteViewStyleCustom;
-              final child =
-                  isCustom ? Text(translate('Scale custom')) : e.child;
+              final icon = e.value == kRemoteViewStyleOriginal
+                  ? Icons.crop_free
+                  : e.value == kRemoteViewStyleAdaptive
+                      ? Icons.fit_screen
+                      : Icons.tune;
+              final child = _toolbarMenuLabel(context, icon,
+                  isCustom ? Text(translate('Scale custom')) : e.child);
               // Whether the current selection is already custom
               final bool isGroupCustomSelected =
                   e.groupValue == kRemoteViewStyleCustom;
@@ -1922,7 +1998,8 @@ class _DisplayMenuState extends State<_DisplayMenu> {
 
       return Obx(() => Column(children: [
             RdoMenuButton<String>(
-              child: Text(translate('ScrollAuto')),
+              child: _toolbarMenuLabel(
+                  context, Icons.open_in_full, Text(translate('ScrollAuto'))),
               value: kRemoteScrollStyleAuto,
               groupValue: groupValue,
               onChanged: widget.ffi.canvasModel.imageOverflow.value
@@ -1932,7 +2009,8 @@ class _DisplayMenuState extends State<_DisplayMenu> {
               ffi: widget.ffi,
             ),
             RdoMenuButton<String>(
-              child: Text(translate('Scrollbar')),
+              child: _toolbarMenuLabel(
+                  context, Icons.view_sidebar, Text(translate('Scrollbar'))),
               value: kRemoteScrollStyleBar,
               groupValue: groupValue,
               onChanged: widget.ffi.canvasModel.imageOverflow.value
@@ -1943,7 +2021,8 @@ class _DisplayMenuState extends State<_DisplayMenu> {
             ),
             if (!isWeb) ...[
               RdoMenuButton<String>(
-                child: Text(translate('ScrollEdge')),
+                child: _toolbarMenuLabel(
+                    context, Icons.swap_horiz, Text(translate('ScrollEdge'))),
                 value: kRemoteScrollStyleEdge,
                 groupValue: groupValue,
                 closeOnActivate: false,
@@ -1972,7 +2051,8 @@ class _DisplayMenuState extends State<_DisplayMenu> {
           final v = data as List<TRadioMenu<String>>;
           return _SubmenuButton(
             ffi: widget.ffi,
-            child: Text(translate('Image Quality')),
+            child: _toolbarMenuLabel(
+                context, Icons.high_quality, Text(translate('Image Quality'))),
             menuChildren: v
                 .map((e) => RdoMenuButton<String>(
                     value: e.value,
@@ -1994,7 +2074,8 @@ class _DisplayMenuState extends State<_DisplayMenu> {
 
           return _SubmenuButton(
               ffi: widget.ffi,
-              child: Text(translate('Codec')),
+              child: _toolbarMenuLabel(
+                  context, Icons.movie_filter, Text(translate('Codec'))),
               menuChildren: v
                   .map((e) => RdoMenuButton(
                       value: e.value,
@@ -2292,7 +2373,8 @@ class _ResolutionsMenuState extends State<_ResolutionsMenu> {
             _menuDivider(showOriginalBtn, showFitLocalBtn, isVirtualDisplay),
           ] +
           _supportedResolutionMenuButtons(),
-      child: Text(translate("Resolution")),
+      child: _toolbarMenuLabel(
+          context, Icons.aspect_ratio, Text(translate("Resolution"))),
     );
   }
 
@@ -2580,29 +2662,31 @@ class _KeyboardMenu extends StatelessWidget {
         color: _ToolbarTheme.blueColor,
         hoverColor: _ToolbarTheme.hoverBlueColor,
         menuChildrenGetter: (_) => [
-              keyboardMode(),
-              localKeyboardType(),
+              keyboardMode(context),
+              localKeyboardType(context),
               inputSource(),
               Divider(),
-              viewMode(),
+              viewMode(context),
               if ([kPeerPlatformWindows, kPeerPlatformMacOS, kPeerPlatformLinux]
                   .contains(pi.platform))
-                showMyCursor(),
+                showMyCursor(context),
               Divider(),
               ...toolbarToggles(),
-              ...mouseSpeed(),
+              ...mouseSpeed(context),
               ...mobileActions(),
             ]);
   }
 
-  mouseSpeed() {
+  mouseSpeed(BuildContext context) {
     final speedWidgets = [];
     final sessionId = ffi.sessionId;
     if (isDesktop) {
       if (ffi.ffiModel.keyboard) {
         final enabled = !ffi.ffiModel.viewOnly;
         final trackpad = MenuButton(
-          child: Text(translate('Trackpad speed')).paddingOnly(left: 26.0),
+          child: _toolbarMenuLabel(
+                  context, Icons.speed, Text(translate('Trackpad speed')))
+              .paddingOnly(left: 26.0),
           onPressed: enabled ? () => trackpadSpeedDialog(sessionId, ffi) : null,
           ffi: ffi,
         );
@@ -2612,7 +2696,7 @@ class _KeyboardMenu extends StatelessWidget {
     return speedWidgets;
   }
 
-  keyboardMode() {
+  keyboardMode(BuildContext context) {
     return futureBuilder(future: () async {
       return await bind.sessionGetKeyboardMode(sessionId: ffi.sessionId) ??
           kKeyLegacyMode;
@@ -2663,8 +2747,13 @@ class _KeyboardMenu extends StatelessWidget {
         if (mode.key == kKeyTranslateMode) {
           text = '$text beta';
         }
+        final icon = mode.key == kKeyLegacyMode
+            ? Icons.keyboard
+            : mode.key == kKeyMapMode
+                ? Icons.map
+                : Icons.translate;
         list.add(RdoMenuButton<String>(
-          child: Text(text),
+          child: _toolbarMenuLabel(context, icon, Text(text)),
           value: mode.key,
           groupValue: groupValue,
           onChanged: enabled ? onChanged : null,
@@ -2675,7 +2764,7 @@ class _KeyboardMenu extends StatelessWidget {
     });
   }
 
-  localKeyboardType() {
+  localKeyboardType(BuildContext context) {
     final localPlatform = getLocalPlatformForKBLayoutType(pi.platform);
     final visible = localPlatform != '';
     if (!visible) return Offstage();
@@ -2684,8 +2773,11 @@ class _KeyboardMenu extends StatelessWidget {
       children: [
         Divider(),
         MenuButton(
-          child: Text(
-              '${translate('Local keyboard type')}: ${KBLayoutType.value}'),
+          child: _toolbarMenuLabel(
+              context,
+              Icons.keyboard,
+              Text(
+                  '${translate('Local keyboard type')}: ${KBLayoutType.value}')),
           trailingIcon: const Icon(Icons.settings),
           ffi: ffi,
           onPressed: enabled
@@ -2733,7 +2825,7 @@ class _KeyboardMenu extends StatelessWidget {
     return Column(children: children);
   }
 
-  viewMode() {
+  viewMode(BuildContext context) {
     final ffiModel = ffi.ffiModel;
     final enabled = versionCmp(pi.version, '1.2.0') >= 0 && ffiModel.keyboard;
     return CkbMenuButton(
@@ -2752,10 +2844,11 @@ class _KeyboardMenu extends StatelessWidget {
               }
             : null,
         ffi: ffi,
-        child: Text(translate('View Mode')));
+        child: _toolbarMenuLabel(
+            context, Icons.visibility_off, Text(translate('View Mode'))));
   }
 
-  showMyCursor() {
+  showMyCursor(BuildContext context) {
     final ffiModel = ffi.ffiModel;
     return CkbMenuButton(
             value: ffiModel.showMyCursor,
@@ -2779,7 +2872,8 @@ class _KeyboardMenu extends StatelessWidget {
               }
             },
             ffi: ffi,
-            child: Text(translate('Show my cursor')))
+            child: _toolbarMenuLabel(
+                context, Icons.mouse, Text(translate('Show my cursor'))))
         .paddingOnly(left: 26.0);
   }
 
@@ -2846,7 +2940,7 @@ class _ChatMenuState extends State<_ChatMenu> {
           ffi: widget.ffi,
           color: _ToolbarTheme.blueColor,
           hoverColor: _ToolbarTheme.hoverBlueColor,
-          menuChildrenGetter: (_) => [textChat(), voiceCall()]);
+          menuChildrenGetter: (_) => [textChat(context), voiceCall(context)]);
     }
   }
 
@@ -2861,9 +2955,10 @@ class _ChatMenuState extends State<_ChatMenu> {
     );
   }
 
-  textChat() {
+  textChat(BuildContext context) {
     return MenuButton(
-        child: Text(translate('Text chat')),
+        child: _toolbarMenuLabel(
+            context, Icons.chat_bubble_outline, Text(translate('Text chat'))),
         ffi: widget.ffi,
         onPressed: _textChatOnPressed);
   }
@@ -2881,9 +2976,10 @@ class _ChatMenuState extends State<_ChatMenu> {
     widget.ffi.chatModel.toggleChatOverlay(chatInitPos: initPos);
   }
 
-  voiceCall() {
+  voiceCall(BuildContext context) {
     return MenuButton(
-      child: Text(translate('Voice call')),
+      child:
+          _toolbarMenuLabel(context, Icons.call, Text(translate('Voice call'))),
       ffi: widget.ffi,
       onPressed: () =>
           bind.sessionRequestVoiceCall(sessionId: widget.ffi.sessionId),
@@ -2932,7 +3028,8 @@ class _VoiceCallMenu extends StatelessWidget {
         audioInput,
         Divider(),
         MenuButton(
-          child: Text(translate('Stop voice call')),
+          child: _toolbarMenuLabel(
+              context, Icons.call_end, Text(translate('Stop voice call'))),
           onPressed: () => bind.sessionCloseVoiceCall(sessionId: ffi.sessionId),
           ffi: ffi,
         ),
