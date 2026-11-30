@@ -14,4 +14,3 @@ jobs:
       upload-artifact: true
       upload-tag: "fixdesk-validation"
       publish-release: false
-      build-web: true
