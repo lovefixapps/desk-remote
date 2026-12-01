@@ -3,6 +3,7 @@ name: Deploy FIX-Desk download center
 on:
   push:
     branches:
+      - main
       - "build/ui-polish-2026-11-30"
     paths:
       - "docs/**"
