@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download FIX-Desk for Windows, macOS, Linux, and Android.">
+  <title>FIX-Desk Downloads</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --surface: #111827;
+      --surface-raised: #151f31;
+      --border: #28354a;
+      --text: #eef3ff;
+      --muted: #9aa9c1;
+      --subtle: #74839b;
+      --violet: #a397ff;
+      --cyan: #62ddcf;
+      --green: #64d9a1;
+      --amber: #f0bf68;
+      --content: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 0, #5749a018, transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(var(--content), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      border-bottom: 1px solid #ffffff0d;
+      background: #0c1220cc;
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 720;
+      letter-spacing: -.025em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid #a397ff55;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #a397ff2c, #62ddcf12);
+      color: var(--violet);
+    }
+
+    .brand-mark svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible,
+    .text-link:hover {
+      color: var(--text);
+    }
+
+    .header-spacer {
+      flex: 1;
+    }
+
+    .release-link {
+      color: #c6bdff;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 34px;
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid #8a7cff42;
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 90% 15%, #796be03b, transparent 36%),
+        radial-gradient(ellipse at 94% 100%, #35b9ae20, transparent 30%),
+        linear-gradient(128deg, #18213a, #111a2b 62%, #121a2b);
+      box-shadow: 0 26px 90px #0003;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -150px;
+      right: 7%;
+      width: 370px;
+      height: 370px;
+      border: 1px solid #b1a6ff20;
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px #b1a6ff08, 0 0 0 70px #b1a6ff05;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px #62ddcf88;
+    }
+
+    h1 {
+      margin: 16px 0 12px;
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -.06em;
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin: 0;
+      color: #b7c3d7;
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tag,
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 29px;
+      padding: 4px 10px;
+      border: 1px solid;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag {
+      border-color: #a397ff55;
+      background: #a397ff18;
+      color: #ded9ff;
+    }
+
+    .status {
+      gap: 7px;
+      border-color: #f0bf6855;
+      background: #f0bf6814;
+      color: var(--amber);
+      letter-spacing: .07em;
+    }
+
+    .status::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      content: "";
+    }
+
+    .meta-copy {
+      color: #94a3ba;
+      font-size: 12px;
+    }
+
+    .meta-copy strong {
+      color: #dbe5f6;
+      font-weight: 550;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 34px 0 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -.03em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--subtle);
+      font-size: 12px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .download-card {
+      display: flex;
+      min-width: 0;
+      min-height: 176px;
+      flex-direction: column;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(155deg, #151f31, #111827);
+      text-decoration: none;
+      transition: border-color .16s ease, transform .16s ease, background .16s ease;
+    }
+
+    .download-card:hover,
+    .download-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: #a397ff88;
+      background: #18243a;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .os-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #a397ff35;
+      border-radius: 12px;
+      background: #a397ff12;
+      color: #b9b0ff;
+    }
+
+    .os-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .os-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 680;
+    }
+
+    .os-detail {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .recommended {
+      margin-top: 15px;
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .card-download {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 14px;
+      color: #d6d1ff;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .card-download small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .download-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.35;
+    }
+
+    .arrow {
+      display: grid;
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #a397ff44;
+      border-radius: 8px;
+      color: var(--violet);
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border: 1px solid #ffffff0d;
+      border-radius: 11px;
+      background: #111827a8;
+    }
+
+    .trust-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .trust-item:nth-child(2) .trust-dot {
+      background: var(--violet);
+    }
+
+    .trust-item:nth-child(3) .trust-dot {
+      background: var(--amber);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .trust-item span:last-child {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .assets-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 38px 0 13px;
+    }
+
+    .assets-heading h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -.03em;
+    }
+
+    .asset-count {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .asset-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    details.asset-group {
+      min-width: 0;
+      align-self: start;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .asset-group summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .asset-group summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 680;
+    }
+
+    .group-icon {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid #a397ff2e;
+      border-radius: 9px;
+      background: #a397ff10;
+      color: var(--violet);
+    }
+
+    .group-count {
+      color: var(--subtle);
+      font-size: 11px;
+    }
+
+    .asset-list {
+      padding: 0 13px 9px;
+    }
+
+    .asset-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      padding: 9px 2px;
+      border-top: 1px solid #ffffff0b;
+    }
+
+    .file-type {
+      display: grid;
+      width: 36px;
+      height: 25px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #0d1421;
+      color: #afbdd4;
+      font-size: 9px;
+      font-weight: 750;
+    }
+
+    .file-link {
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+      color: #cad7ec;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .file-link:hover,
+    .file-link:focus-visible {
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .info-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(120deg, #151f31, #111827);
+    }
+
+    .info-title {
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .info-copy {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .info-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .text-link {
+      color: #bdb4ff;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 15px 0 24px;
+      border-top: 1px solid #ffffff0b;
+      color: var(--subtle);
+      font-size: 11px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--text);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 840px) {
+      .download-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav {
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(var(--content), calc(100% - 28px));
+      }
+
+      .header-inner {
+        min-height: 62px;
+        gap: 16px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        margin-top: 20px;
+      }
+
+      .asset-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .release-link {
+        font-size: 11px;
+      }
+
+      .hero-meta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="FIX-Desk downloads home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="13" rx="3"/>
+            <path d="M8 21h8M12 17v4M7 9h4m-4 4h7"/>
+          </svg>
+        </span>
+        <span>FIX-Desk</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#downloads">Downloads</a>
+        <a href="#assets">All files</a>
+        <a href="#integrity">Build integrity</a>
+      </nav>
+      <span class="header-spacer"></span>
+      <a class="release-link" href="https://github.com/lovefixapps/desk-remote/releases/tag/1.5.3-66">Release details ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> FIX-Desk download center</div>
+        <h1 id="page-title">Stay connected.<br>From anywhere.</h1>
+        <p class="hero-copy">Choose your platform and get the right FIX-Desk build in seconds. Recommended downloads are highlighted; all other packages are organized below.</p>
+        <div class="hero-meta">
+          <span class="tag">Version 1.5.3-66</span>
+          <span class="status">PRE-RELEASE</span>
+          <span class="meta-copy">Published <strong>Dec 1, 2026</strong> · Commit <strong>106e74275</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-title">
+      <div class="section-heading">
+        <h2 id="downloads-title">Choose your platform</h2>
+        <p>Recommended installers first</p>
+      </div>
+      <div class="download-grid">
+        <a class="download-card" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.exe">
+          <span class="card-heading">
+            <span class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5.5 10 4v7H3zm9-1.7 9-1.3v8.5h-9zM3 13h7v7l-7-1.5zm9 0h9v8.5l-9-1.3z"/></svg>
+            </span>
+            <span><span class="os-name">Windows</span><span class="os-detail">x64 · ARM64 · 32-bit</span></span>
+          </span>
+          <span class="recommended">Recommended · x64</span>
+          <span class="card-download"><span class="download-label">Windows installer<small>EXE · 24.9 MiB</small></span><span class="arrow" aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="download-card" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.dmg">
+          <span class="card-heading">
+            <span class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16.4 12.8c0-2 1.6-3 1.7-3.1a4 4 0 0 0-3.2-1.7c-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.1 9.2.7 1.1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7 2-.9 2.7-2.1a10 10 0 0 0 1.2-2.4 3.6 3.6 0 0 1-1.9-4.4Z"/><path d="M14.4 5.6A4 4 0 0 0 15.3 2a4.2 4.2 0 0 0-3 1.6 3.8 3.8 0 0 0-.9 3.4 3.4 3.4 0 0 0 3-1.4Z"/></svg>
+            </span>
+            <span><span class="os-name">macOS</span><span class="os-detail">Apple Silicon · Intel</span></span>
+          </span>
+          <span class="recommended">Apple Silicon</span>
+          <span class="card-download"><span class="download-label">macOS disk image<small>DMG · 29.8 MiB</small></span><span class="arrow" aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="download-card" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.AppImage">
+          <span class="card-heading">
+            <span class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a4 4 0 0 0-4 4v2l-2 3v5h12v-5l-2-3V7a4 4 0 0 0-4-4Z"/><path d="M9 10h6m-5 3h.01M14 13h.01M9 17l-2 3m8-3 2 3M9 7h.01M15 7h.01"/></svg>
+            </span>
+            <span><span class="os-name">Linux</span><span class="os-detail">DEB · RPM · AppImage · Flatpak</span></span>
+          </span>
+          <span class="recommended">Recommended · x86_64</span>
+          <span class="card-download"><span class="download-label">AppImage<small>APP · 79.5 MiB</small></span><span class="arrow" aria-hidden="true">↓</span></span>
+        </a>
+
+        <a class="download-card" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-universal.apk">
+          <span class="card-heading">
+            <span class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7 7 4m8 3 2-3M8 10h8m-6 7h4"/></svg>
+            </span>
+            <span><span class="os-name">Android</span><span class="os-detail">Universal · ARM64 · ARMv7 · x86_64</span></span>
+          </span>
+          <span class="recommended">Recommended · universal</span>
+          <span class="card-download"><span class="download-label">Android package<small>APK · 75.3 MiB</small></span><span class="arrow" aria-hidden="true">↓</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="trust-row" aria-label="Release summary">
+      <div class="trust-item"><span class="trust-dot"></span><div><strong>28 release assets</strong><span>Packages for four platforms</span></div></div>
+      <div class="trust-item"><span class="trust-dot"></span><div><strong>All-platform build passed</strong><span>CI run #46596998042</span></div></div>
+      <div class="trust-item"><span class="trust-dot"></span><div><strong>SBOM included</strong><span>Software bill of materials</span></div></div>
+    </div>
+
+    <section id="assets" aria-labelledby="assets-title">
+      <div class="assets-heading">
+        <h2 id="assets-title">All downloads</h2>
+        <span class="asset-count">28 files · grouped by platform</span>
+      </div>
+      <div class="asset-groups">
+        <details class="asset-group">
+          <summary><span class="group-title"><span class="group-icon">⊞</span>Windows</span><span class="group-count">5 files　⌄</span></summary>
+          <div class="asset-list">
+            <div class="asset-row"><span class="file-type">EXE</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.exe">FIX-Desk-1.5.3-x86_64.exe</a></div>
+            <div class="asset-row"><span class="file-type">MSI</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.msi">FIX-Desk-1.5.3-x86_64.msi</a></div>
+            <div class="asset-row"><span class="file-type">EXE</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.exe">FIX-Desk-1.5.3-aarch64.exe</a></div>
+            <div class="asset-row"><span class="file-type">MSI</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.msi">FIX-Desk-1.5.3-aarch64.msi</a></div>
+            <div class="asset-row"><span class="file-type">EXE</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86-sciter.exe">FIX-Desk-1.5.3-x86-sciter.exe</a></div>
+          </div>
+        </details>
+
+        <details class="asset-group">
+          <summary><span class="group-title"><span class="group-icon">⌘</span>macOS</span><span class="group-count">2 files　⌄</span></summary>
+          <div class="asset-list">
+            <div class="asset-row"><span class="file-type">DMG</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.dmg">FIX-Desk-1.5.3-aarch64.dmg</a></div>
+            <div class="asset-row"><span class="file-type">DMG</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.dmg">FIX-Desk-1.5.3-x86_64.dmg</a></div>
+          </div>
+        </details>
+
+        <details class="asset-group">
+          <summary><span class="group-title"><span class="group-icon">◈</span>Linux</span><span class="group-count">15 files　⌄</span></summary>
+          <div class="asset-list">
+            <div class="asset-row"><span class="file-type">DEB</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.deb">FIX-Desk-1.5.3-x86_64.deb</a></div>
+            <div class="asset-row"><span class="file-type">DEB</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.deb">FIX-Desk-1.5.3-aarch64.deb</a></div>
+            <div class="asset-row"><span class="file-type">APP</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.AppImage">FIX-Desk-1.5.3-x86_64.AppImage</a></div>
+            <div class="asset-row"><span class="file-type">APP</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.AppImage">FIX-Desk-1.5.3-aarch64.AppImage</a></div>
+            <div class="asset-row"><span class="file-type">FLAT</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.flatpak">FIX-Desk-1.5.3-x86_64.flatpak</a></div>
+            <div class="asset-row"><span class="file-type">FLAT</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.flatpak">FIX-Desk-1.5.3-aarch64.flatpak</a></div>
+            <div class="asset-row"><span class="file-type">FLAT</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64-sciter.flatpak">FIX-Desk-1.5.3-x86_64-sciter.flatpak</a></div>
+            <div class="asset-row"><span class="file-type">DEB</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64-sciter.deb">FIX-Desk-1.5.3-x86_64-sciter.deb</a></div>
+            <div class="asset-row"><span class="file-type">DEB</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-armv7-sciter.deb">FIX-Desk-1.5.3-armv7-sciter.deb</a></div>
+            <div class="asset-row"><span class="file-type">DEB</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-unattended-wayland-1.5.3-x86_64.deb">FIX-Desk-unattended-wayland-1.5.3-x86_64.deb</a></div>
+            <div class="asset-row"><span class="file-type">RPM</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-0.x86_64.rpm">FIX-Desk-1.5.3-0.x86_64.rpm</a></div>
+            <div class="asset-row"><span class="file-type">RPM</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-0.aarch64.rpm">FIX-Desk-1.5.3-0.aarch64.rpm</a></div>
+            <div class="asset-row"><span class="file-type">RPM</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-0.x86_64-suse.rpm">FIX-Desk-1.5.3-0.x86_64-suse.rpm</a></div>
+            <div class="asset-row"><span class="file-type">RPM</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-0.aarch64-suse.rpm">FIX-Desk-1.5.3-0.aarch64-suse.rpm</a></div>
+            <div class="asset-row"><span class="file-type">ARCH</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-0-x86_64.pkg.tar.zst">FIX-Desk-1.5.3-0-x86_64.pkg.tar.zst</a></div>
+          </div>
+        </details>
+
+        <details class="asset-group">
+          <summary><span class="group-title"><span class="group-icon">▯</span>Android</span><span class="group-count">4 files　⌄</span></summary>
+          <div class="asset-list">
+            <div class="asset-row"><span class="file-type">APK</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-universal.apk">FIX-Desk-1.5.3-universal.apk</a></div>
+            <div class="asset-row"><span class="file-type">APK</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-aarch64.apk">FIX-Desk-1.5.3-aarch64.apk</a></div>
+            <div class="asset-row"><span class="file-type">APK</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-armv7.apk">FIX-Desk-1.5.3-armv7.apk</a></div>
+            <div class="asset-row"><span class="file-type">APK</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-x86_64.apk">FIX-Desk-1.5.3-x86_64.apk</a></div>
+          </div>
+        </details>
+
+        <details class="asset-group" id="integrity">
+          <summary><span class="group-title"><span class="group-icon">✳</span>Other &amp; integrity</span><span class="group-count">2 files　⌄</span></summary>
+          <div class="asset-list">
+            <div class="asset-row"><span class="file-type">TGZ</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk-1.5.3-unsigned.tar.gz">FIX-Desk-1.5.3-unsigned.tar.gz</a></div>
+            <div class="asset-row"><span class="file-type">SBOM</span><a class="file-link" href="https://github.com/lovefixapps/desk-remote/releases/download/1.5.3-66/FIX-Desk.sbom.json">FIX-Desk.sbom.json</a></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="info-panel" aria-label="Release resources">
+      <div>
+        <div class="info-title">Build details &amp; source code</div>
+        <div class="info-copy">All-platform CI passed. Source archives are generated from tag 1.5.3-66.</div>
+      </div>
+      <div class="info-links">
+        <a class="text-link" href="https://github.com/lovefixapps/desk-remote/actions/runs/46596998042">View successful build ↗</a>
+        <a class="text-link" href="https://github.com/lovefixapps/desk-remote/archive/refs/tags/1.5.3-66.zip">Source ZIP ↗</a>
+        <a class="text-link" href="https://github.com/lovefixapps/desk-remote/archive/refs/tags/1.5.3-66.tar.gz">Source TAR.GZ ↗</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>FIX-Desk · Version 1.5.3-66 · Pre-release</span>
+      <span class="footer-links">
+        <a href="https://github.com/lovefixapps/desk-remote/releases/tag/1.5.3-66">GitHub release</a>
+        <a href="https://github.com/lovefixapps/desk-remote">Source repository</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
